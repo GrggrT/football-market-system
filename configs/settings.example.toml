@@ -1,0 +1,31 @@
+
+[general]
+timezone = "UTC"
+default_risk_profile = "configs/risk_profiles/balanced.yml"
+
+[leagues]
+allow = ["EPL", "LLA", "BUN", "SA", "L1"]
+
+[rate_limits]
+requests_per_min = 60
+burst = 30
+
+[budget]
+daily_limit = 100
+hard_fail_on_exceed = true
+
+[cache]
+dir = "./cache"
+fixtures_ttl_sec = 43200
+results_ttl_sec  = 86400
+odds_ttl_sec     = 1800
+lineups_ttl_sec  = 3600
+etag_enabled     = true
+
+[schedule]
+overnight = "01:00"
+nightly_backtest = "02:00"
+
+[retries]
+max_attempts = 5
+base_delay_sec = 0.5

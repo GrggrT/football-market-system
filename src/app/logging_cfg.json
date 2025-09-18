@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "json": {
+      "()": "app.logging_utils.JsonFormatter"
+    }
+  },
+  "handlers": {
+    "console": {
+      "class": "logging.StreamHandler",
+      "level": "INFO",
+      "formatter": "json"
+    },
+    "file": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "INFO",
+      "formatter": "json",
+      "filename": "logs/app.log",
+      "maxBytes": 1048576,
+      "backupCount": 3
+    },
+    "budget_file": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "INFO",
+      "formatter": "json",
+      "filename": "logs/budget.log",
+      "maxBytes": 524288,
+      "backupCount": 5
+    }
+  },
+  "root": {
+    "level": "INFO",
+    "handlers": [
+      "console",
+      "file"
+    ]
+  },
+  "loggers": {
+    "budget": {
+      "handlers": [
+        "budget_file"
+      ],
+      "level": "INFO",
+      "propagate": false
+    }
+  }
+}

@@ -1,0 +1,20 @@
+version: "3.11"
+services:
+  app:
+    build: .
+    image: football-market-system:latest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    volumes:
+      - ./models.db:/app/models.db
+      - ./cache:/app/cache
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./configs:/app/configs:ro
+    environment:
+      - PYTHONPATH=/app/src
+      - DATABASE_URL=sqlite:///models.db
+    read_only: true
+    tmpfs:
+      - /tmp

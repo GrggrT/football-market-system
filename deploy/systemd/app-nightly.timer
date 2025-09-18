@@ -1,0 +1,10 @@
+﻿[Unit]
+Description=Schedule nightly backtest run
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+Unit=app-nightly.service
+
+[Install]
+WantedBy=timers.target

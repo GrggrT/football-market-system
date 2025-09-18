@@ -1,0 +1,15 @@
+﻿[Unit]
+Description=Football Market API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/football-market-system
+Environment=PYTHONPATH=/opt/football-market-system/src
+EnvironmentFile=/opt/football-market-system/.env
+ExecStart=/usr/bin/env python -m uvicorn app.web.api:app --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

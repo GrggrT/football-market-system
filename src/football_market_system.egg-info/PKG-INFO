@@ -1,0 +1,54 @@
+Metadata-Version: 2.4
+Name: football-market-system
+Version: 0.1.0
+Summary: Market-aware football pricing and execution scaffold.
+Author-email: Codex <codex@example.com>
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: numpy==1.26.4
+Requires-Dist: pandas==2.2.1
+Requires-Dist: scipy==1.11.4
+Requires-Dist: scikit-learn==1.3.2
+Requires-Dist: statsmodels==0.14.1
+Requires-Dist: pydantic==2.6.3
+Requires-Dist: pydantic-settings==2.2.1
+Requires-Dist: SQLAlchemy==2.0.25
+Requires-Dist: httpx==0.27.0
+Requires-Dist: tenacity==8.2.3
+Requires-Dist: typer==0.9.0
+Requires-Dist: fastapi==0.109.2
+Requires-Dist: uvicorn==0.26.0
+Requires-Dist: python-dotenv==1.0.1
+Provides-Extra: dev
+Requires-Dist: pytest==7.4.4; extra == "dev"
+Requires-Dist: pytest-cov==4.1.0; extra == "dev"
+Requires-Dist: mypy==1.8.0; extra == "dev"
+Requires-Dist: ruff==0.2.2; extra == "dev"
+
+# Football Market Pricing & Execution System
+
+This repository scaffolds a market-aware football pricing and execution platform with deterministic budgeting and logging.
+
+## Quick Start
+
+1. Run `make setup` to install dependencies.
+2. Copy `.env.example` to `.env` and tailor settings.
+3. Apply migrations with `make migrate`.
+4. Execute the suite via `make test`.
+
+### Key Commands
+
+- `python -m app.cli.main orchestrate --mode overnight --date today`
+- `python -m app.cli.main orchestrate --mode t75 --date today`
+- `python -m app.cli.main daily-report --date today`
+
+### Artefact Locations
+
+- Database: `./models.db`
+- Cache: `./cache`
+- Reports: `./reports`
+- Logs: `./logs`
+
+> On Windows Task Scheduler ensure **Start in** points to the repository root so relative paths resolve correctly.
+
+Refer to `docs/` for detailed API, runbooks, and architecture notes.

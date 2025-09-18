@@ -1,0 +1,16 @@
+﻿[Unit]
+Description=Nightly backtest and reporting orchestrator
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/football-market-system
+Environment=PYTHONPATH=/opt/football-market-system/src
+EnvironmentFile=/opt/football-market-system/.env
+Restart=on-failure
+RestartSec=5s
+ExecStart=/usr/bin/env python -m app.cli.main orchestrate --mode nightly --date today
+ExecStartPost=/usr/bin/env python -m app.cli.main daily-report --date today
+
+[Install]
+WantedBy=multi-user.target

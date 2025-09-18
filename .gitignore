@@ -1,0 +1,11 @@
+models.db
+/cache/
+/logs/
+/reports/
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+.coverage
+coverage.xml

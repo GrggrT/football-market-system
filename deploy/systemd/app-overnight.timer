@@ -1,0 +1,10 @@
+﻿[Unit]
+Description=Schedule overnight orchestrator run
+
+[Timer]
+OnCalendar=*-*-* 01:00:00
+Persistent=true
+Unit=app-overnight.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,25 @@
+
+bankroll: 1000.0
+kelly_fraction: 0.5
+per_bet_cap: 0.02
+per_day_cap: 0.08
+league_caps:
+  EPL: 0.04
+  LLA: 0.04
+  BUN: 0.04
+liquidity:
+  min_limit_eur: 100
+  slippage_pct: 0.015
+selection:
+  min_edge: 0.03
+  max_bets_per_day: 25
+  allow_markets:
+    - 1x2
+    - ah
+    - totals
+  allow_leagues:
+    - EPL
+    - LLA
+    - BUN
+    - SA
+    - L1
